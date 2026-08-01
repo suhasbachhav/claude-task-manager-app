@@ -1,1 +1,38 @@
-
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm)",
+      "Bash(node)",
+      "Bash(git)",
+      "Bash(cat)",
+      "Bash(ls)",
+      "Bash(find)",
+      "Bash(grep)",
+      "Bash(pwd)",
+      "Bash(which)",
+      "Bash(echo)",
+      "Bash(head)",
+      "Bash(tail)",
+      "Bash(wc)",
+      "Bash(tree)"
+    ],
+    "deny": ["Bash(rm)", "Bash(rm -rf*)"]
+  },
+  "env": {
+    "NODE_ENV": "development",
+    "VITE_APP_DEBUG": "true"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write"
+          }
+        ]
+      }
+    ]
+  }
+}
